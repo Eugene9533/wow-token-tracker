@@ -1,0 +1,2 @@
+const CLIENT_ID = "YOUR_ID";
+const CLIENT_SECRET = "YOUR_SECRET";
