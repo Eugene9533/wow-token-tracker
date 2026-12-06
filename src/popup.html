@@ -10,9 +10,10 @@
 
   <div class="row">
     <label for="threshold">Порог:</label>
-    <input type="number" id="threshold" placeholder="400">
+    <input type="text" id="threshold" placeholder="400" maxlength="4" inputmode="numeric" autocomplete="off">
     <span>K</span>
     <button id="saveBtn">ОК</button>
+    <button id="resetBtn" title="Сбросить порог">Сброс</button>
   </div>
   <div id="status"></div>
 

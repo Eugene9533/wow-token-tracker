@@ -37,6 +37,18 @@ function renderPrice(gold, ts) {
     document.getElementById("updated").textContent = "Обновлено: " + new Date(ts).toLocaleString("ru-RU");
 }
 
+let statusTimer = null;
+
+function showStatus(text, color = "#6bd66b") {
+    const status = document.getElementById("status");
+    status.style.color = color;
+    status.textContent = text;
+    if (statusTimer) clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => {
+        status.textContent = "";
+    }, 3000);
+}
+
 async function init() {
     const cached = await chrome.storage.local.get(["currentPrice", "lastUpdated", "threshold"]);
     if (cached.currentPrice) renderPrice(cached.currentPrice, cached.lastUpdated);
@@ -72,14 +84,20 @@ async function init() {
         }
     });
 
+    // Только цифры, максимум 4 символа
+    const thresholdInput = document.getElementById("threshold");
+    thresholdInput.addEventListener("input", () => {
+        const cleaned = thresholdInput.value.replace(/\D/g, "").slice(0, 4);
+        if (thresholdInput.value !== cleaned) thresholdInput.value = cleaned;
+    });
+
     // Сохранение порога (ввод в тысячах -> в storage в голде)
     document.getElementById("saveBtn").addEventListener("click", async () => {
         const raw = document.getElementById("threshold").value.trim();
         const gold = parseThresholdInput(raw);
         const status = document.getElementById("status");
         if (!gold) {
-            status.style.color = "#ff6b6b";
-            status.textContent = "Введите корректное число";
+            showStatus("Введите корректное число", "#ff6b6b");
             return;
         }
         await chrome.storage.local.set({
@@ -87,8 +105,7 @@ async function init() {
             alertEnabled: true,
             wasBelowThreshold: false,
         });
-        status.style.color = "#6bd66b";
-        status.textContent = `Порог ${formatGold(gold)} gold сохранён`;
+        showStatus(`Порог ${formatGold(gold)} gold сохранён`);
 
         // Мгновенно перекрасить бейдж по кэшированной цене
         const { currentPrice } = await chrome.storage.local.get(["currentPrice"]);
@@ -96,6 +113,24 @@ async function init() {
             chrome.action.setBadgeBackgroundColor({
                 color: badgeColorForPrice(currentPrice, gold),
             });
+        }
+
+        chrome.runtime.sendMessage({ type: "force-check" });
+    });
+
+    // Сброс порога
+    document.getElementById("resetBtn").addEventListener("click", async () => {
+        await chrome.storage.local.remove(["threshold", "alertEnabled", "wasBelowThreshold"]);
+        document.getElementById("threshold").value = "";
+        showStatus("Порог сброшен", "#aaa");
+
+        // Вернуть бейдж в нейтральный цвет
+        const { currentPrice } = await chrome.storage.local.get(["currentPrice"]);
+        if (currentPrice) {
+            chrome.action.setBadgeBackgroundColor({
+                color: badgeColorForPrice(currentPrice, null),
+            });
+            chrome.action.setBadgeTextColor({ color: "#1a1a1a" });
         }
 
         chrome.runtime.sendMessage({ type: "force-check" });

@@ -38,12 +38,6 @@ input {
   border-radius: 4px;
 }
 
-input[type=number]::-webkit-outer-spin-button,
-input[type=number]::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
 input[type=number] {
   -moz-appearance: textfield;
   appearance: textfield;
@@ -61,6 +55,17 @@ button {
 
 button:hover {
   background: #ffe34d;
+}
+
+#resetBtn {
+  background: #d8d2c4;
+  color: #3a3a3a;
+  padding: 4px 8px;
+  font-weight: normal;
+}
+
+#resetBtn:hover {
+  background: #e4dfd2;
 }
 
 #status {
