@@ -11,7 +11,7 @@
 - Получить значения
   <p><img width="454" height="209" alt="file1" src="https://github.com/user-attachments/assets/0eb1b7b7-aca8-480a-a7e2-844d054491b9"></p>
 
-- Открыть src/config.js в блокноте или редакторе, внести свои значения
+- Открыть src/config.js в блокноте или редакторе, внести свои значения (кавычки оставить)
   <p><img width="363" height="120" alt="image" src="https://github.com/user-attachments/assets/0df93889-1b11-4339-8e5b-d52e04de7680"></p>
 
 ### Добавление в браузер:
