@@ -17,7 +17,7 @@
 ### Добавление в браузер:
 - Ввести в поисковой строке chrome://extensions
 - Нажать кнопку загрузки
-  <p><img width="309" height="57" alt="image" src="https://github.com/user-attachments/assets/9e209001-1737-4dd9-9bc3-29edfdd8209c"></p>
+  <p><img width="304" height="57" alt="1" src="https://github.com/user-attachments/assets/270bbf0f-fc42-4d79-9fc0-eca39b79b3fc"></p>
 - Выбрать папку
 
 ### Использование:
