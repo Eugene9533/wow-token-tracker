@@ -1,5 +1,5 @@
 ### Получение и использование API для отслеживания: 
-- Зайти в аккаунт с аутентификатором на сайт https://community.developer.battle.net/access/clients
+- Войти в аккаунт с аутентификатором на сайт https://community.developer.battle.net/access/clients
 
 - Нажать "+ Create Client"
   <p><img width="162" height="65" alt="image" src="https://github.com/user-attachments/assets/2a89fa23-406c-4656-86b5-db4ba74875ef"></p>
